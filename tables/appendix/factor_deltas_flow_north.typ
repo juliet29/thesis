@@ -1,0 +1,16 @@
+#table(
+  columns: 4,
+  align: (left, center, center, center),
+  stroke: none,
+  inset: (x: 8pt, y: 4pt),
+  table.hline(),
+  [], table.cell(colspan: 3, align: center)[$Delta dot(V)$ \[m³/s\]],
+  table.hline(start: 1),
+  [Factor], [Plan A], [Plan B], [Plan C],
+  table.hline(),
+  [Plan], table.cell(colspan: 3, align: center)[0.25],
+  [Construction], [0.0060], [0.010], [0.0060],
+  [Door opening schedule], [*0.39*], [0.17], [*0.40*],
+  [Window dimension], [0.29], [*0.41*], [0.35],
+  table.hline(),
+)

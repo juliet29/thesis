@@ -1,0 +1,15 @@
+#table(
+  columns: 3,
+  align: (left, center, center),
+  stroke: none,
+  inset: (x: 8pt, y: 4pt),
+  table.hline(),
+  [], table.cell(colspan: 2, align: center)[Avg. change from baseline (%)],
+  table.hline(start: 1),
+  [Plan], [Mean], [Peak],
+  table.hline(),
+  [a], [-0.02], [+0.04],
+  [b], [-0.33], [-0.12],
+  [c], [-0.22], [-0.02],
+  table.hline(),
+)

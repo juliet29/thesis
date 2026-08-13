@@ -1,0 +1,15 @@
+#table(
+  columns: 5,
+  align: (left, center, center, center, center),
+  stroke: none,
+  inset: (x: 8pt, y: 4pt),
+  table.hline(),
+  [], table.cell(colspan: 4, align: center)[Percent valid at shrinkage level],
+  table.hline(start: 1),
+  [Plan], [0.0], [0.1], [0.2], [0.3],
+  table.hline(),
+  [a], [100], [20], [20], [40],
+  [b], [100], [100], [100], [100],
+  [c], [100], [100], [100], [90],
+  table.hline(),
+)
