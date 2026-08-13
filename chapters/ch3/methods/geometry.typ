@@ -1,0 +1,19 @@
+== Intro to MSD dataset
+Dataset claims to be more realistic than others available, which means it has meaninfgul and representative graphs and floew netwroks. However, realism comes with real skews and rotations present in realized buildings, as well constuction geometry artifacts that dont materially affect the buildings thermal performance. This creates a need for signidificant geometry pre-processing.
+
+We doenload it from [CITE] as a dataframe containing various rows and columns.. Individual geometric components are represented as individual rows, meaning the boundary of each room, wall, door, and window has its own row in the dataframe. Various identifying columnes are provided, indicating which geometry belongs to which larger group. There are rows representing indivudaul units. Many untis with differnt orientsations may be laid out in a singel apartment. We focus on the unique units, which represent unique design configurations of rooms and windows and provide valuable new infortmation (invariate? e3..)
+
+Unique units are identified by their unit identigiers. We further downselect on the data set to get  units that have at least two unique areas and have no incalid geometries.
+
+== Geometry processing
+
+Goal of geometry processing was to create geometries suitable for simulation using EnergyPlus. We leverage AURA (TODO: previous chapter) for this purpose. AURA operated on orthogonal floor plan geometries. Very few of the units in the dataset are truly orthogonal, but many are almost orthogonal reflecting slight rotations needed to accomodate real building constraints. The goal is then to determine wheich plans can be made orthogonal and operate on them, carrying them through the remaining AURA pipeline. We make this distinction by attempting to orthogonalize all unique units, then removing those where the orthogonalization process creates invalid polygons.
+
+Orhtogonalization is accomplished by rotating the individual area geometries so that most of the surfaces / lines are oriented along the cardinal X and Y axes. However, many goemetries will still have skews. To adrress this, we go through each surface and calcuate the angle with the nearest cardinal axis. We move the surface by that angle, and take note of the new surface coordinates, ensuring to snap the vertices of the neighboring surfaces to the new coordinates. This process is repeated for all surfaces in an area, and all areas associated in a unit id. If an angle that is large relative to both cardinal axes is identified, then the entire unit is discuarded as being non-orthogonal.
+
+One further challenge with MSD dataset is high fidelity represenation of construction geometries, ie walls that are set apart to accomadate mechanical / electrical / p;umbing infrastructe, but do not alter the intended design intent. This creates small bends in the area geometries that are on a scale much smaller thatn the overall geometry. Eliminiating these bends while keeping the surfaces aligned to cardinal axes and preserving the shapes distinguishing features is non-triavial: naively applying xyz simplification algorithm available through the Shapely 2D geometry processing package created new skewed surfaces and degenerate geometries. Our solutioin was to catalog the dominant types of bends observed in the geometries, and program solutions to each. We then go through each geometry in a unit id and apply the needed changes, creating simplified gometeris that preserve their orthogonality.
+
+The full pipeline for creating simulation-ready geometries  from the initial MSD dataset thus involves finding uniqu units, applying a full-body rotation to all geometries, inddicidually orthogonalizing and simplifying each component geometry. Then, the `svg2plan` componentent og AURA is applied to close remaining holes in the geometries, enablling proper adjaacencies to be identigied bewtween each surface.
+
+
+== Energy modeling
