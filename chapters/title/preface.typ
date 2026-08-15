@@ -1,0 +1,8 @@
+
+#block(inset: (x: 1.5em))[
+  #align(center)[*Abstract*]]
+
+Despite its importance for natural cooling, natural ventilation is rarely considered in building thermal optimization. Reduced-order ventilation models, such as EnergyPlus's Airflow Network, enable rapid assessment of thermal performance, making them valuable tools for designing naturally ventilated buildings. However, their adoption has been limited because creating Airflow Network models requires manually replicating building layouts. Moreover, compared to other interventions affecting thermal performance, building layouts have received little attention in optimization studies.
+
+We introduce AURA, a workflow for the rapid assessment of the ventilation and thermal performance of candidate floor-plan layouts at the early design stage. AURA consists of two open-source Python components: `svg2plan`, which reconciles rough vector sketches into simulation-ready geometry, and `plan2eplus`, which authors Airflow Network-enabled EnergyPlus models. In a case study of three apartment plans, switching between layouts shifted the space-averaged flow rate by 0.29~m³/s and the plan-averaged temperature by 0.32~°C over a cooling season, effects comparable to or larger than those of the tested ±30% window-size perturbations and construction-set changes. Adjustments to door operation, which effectively alter the functional layout, produced the largest single-intervention effect (up to 0.88~°C). While drawn from a narrow case study, these findings suggest that layout is worth examining more closely in early-stage analysis of naturally cooled buildings.
+
