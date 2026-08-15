@@ -1,5 +1,7 @@
 
-= Creating Generalizable Design Guidelines for Naturally Ventilated Layouts
+#import "/templates/template.typ": chapter-meta
+#chapter-meta(short: "AURA for large dataset")
+= Deriving design guidelines from the Modified Swiss Dwellings Dataset
 
 #include "/chapters/ch3/intro.typ"
 #include "/chapters/ch3/methods/intro.typ"

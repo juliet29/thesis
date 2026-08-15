@@ -1,6 +1,6 @@
 #import "title-page.typ": title-page
 #import "committee-page.typ": committee-page
-#import "chapter-title.typ": chapter-title
+#import "chapter-title.typ": chapter-title, chapter-short, on-chapter-title-page
 
 // All arguments are named because there are too many of them.
 // Typst makes named arguments optional, so I have filled all non-optional
@@ -47,10 +47,6 @@
   show figure.caption: set text(size: 10pt)
   show figure: set block(breakable: false)
 
-  show heading.where(level: 1): it => {
-    pagebreak(weak: true)
-    it
-  }
   // See https://stackoverflow.com/a/79734315/17729094
   show ref: it => {
     let el = it.element
@@ -85,8 +81,14 @@
     additional-committee: additional-committee,
   )
 
-  heading("Abstract")
-  abstract
+  {
+    show heading.where(level: 1): it => {
+      pagebreak(weak: true)
+      it
+    }
+
+    heading("Abstract")
+    abstract
 
   // heading("Lay Summary")
   // lay-summary
@@ -142,8 +144,22 @@
     heading("Dedication")
     dedication
   }
+  }
 
-  set page(numbering: "1")
+  set page(
+    numbering: "1",
+    header: context {
+      if on-chapter-title-page.get() {
+        none
+      } else {
+        let short = chapter-short.get()
+        if short != none and short != "" {
+          set text(size: 9pt, style: "italic")
+          align(right, short)
+        }
+      }
+    },
+  )
   context counter(page).update(1)
 
   set heading(numbering: (..numbers) => {
@@ -158,6 +174,9 @@
     show heading.where(level: 1): chapter-title
     body
   }
+
+  chapter-short.update(none)
+  pagebreak(weak: true)
 
   // The bibliography is not optional, but using the same pattern as the other
   // non-optional sections (default to random refs to make users aware) would

@@ -1,4 +1,6 @@
+#import "/templates/template.typ": chapter-meta
 #set heading(numbering: none)
+#chapter-meta(short: "Introduction")
 = Introduction
 // may be missing: why now? before could get away with not knowing about the flow, but hot climate means incremental imporvements matter..
 

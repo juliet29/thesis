@@ -1,4 +1,4 @@
-#import "templates/template.typ": thesis
+#import "templates/template.typ": thesis, chapter-meta
 
 #show: thesis.with(
   // Avoid using scientific symbols or Greek letters; spell out the words.
@@ -122,6 +122,7 @@
 #counter(heading).update(0)
 #set heading(numbering: "A.1")
 
+#chapter-meta(subtitle: none, short: "Appendix")
 #include "/chapters/title/appendix.typ"
 
 // #bibliography("dissert.bib", style: "elsevier-vancouver", title: "References")
