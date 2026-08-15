@@ -1,5 +1,5 @@
 
-= Chapter 3: Creating Generalizable Design Guidelines for Naturally Ventilated Layouts"
+= Creating Generalizable Design Guidelines for Naturally Ventilated Layouts
 
 #include "/chapters/ch3/intro.typ"
 #include "/chapters/ch3/methods/intro.typ"

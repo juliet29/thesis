@@ -1,4 +1,4 @@
-= Introduction <sec:intro>
+== Introduction <sec:intro>
 
 Designers are increasingly interested in designing homes that can be naturally cooled. Compared to mechanical cooling, natural cooling in favorable climates can save energy and increase thermal comfort @zhangCriticalReviewCombined2021 @yoonDynamicMetricsNatural2020.
 
@@ -10,13 +10,13 @@ Studies that have considered interior layout have found substantial effects. Lay
 
 Yet almost all of this work considers mechanically ventilated buildings, limiting our understanding of how layout affects temperature and comfort in naturally ventilated homes, where interior airflow, not HVAC, is the primary driver of thermal conditions. Even thermal performance analysis of naturally ventilated buildings have mainly focused on construction materials and window designs while holding layout fixed or making single-parameter modifications (aspect ratio and orientation changes) as noted in reviews by Sakiyama et al. and Tian et al. @sakiyamaPerspectivesNaturallyVentilated2020 @tianAdoptionBuildingEnergy2018. For example, Ameur et al. jointly studied wall construction materials, glazing area, and window size for a naturally ventilated Moroccan residence, but only considered one layout @ameurOptimizationPassiveDesign2020. Most of our understanding of airflow in interior layouts comes from computational fluid dynamics (CFD).
 
-== Tools for analyzing airflow in buildings
+=== Tools for analyzing airflow in buildings
 
 CFD resolves velocity and pressure fields at high spatial resolution, making it well suited to understanding complex flows, designing specialized devices, and studying non-standard geometries. Zhang et al. used CFD to study how interior partitions affect flow in a cross-ventilated space, showing how blockage ratio and opening size interact to change flow velocity and its spatial distribution @zhangCrossventilationGenericBuilding2022. Almazmumi et al. used CFD to design a wall wind catcher for multifamily housing @almazmumiParametricEvaluationFacadeintegrated2026, and Zhou et al. developed a detailed design procedure for a multifamily building design using slots to increase ventilation effectiveness @zhouDesignOptimizationField2014. This level of detail comes with a computational and setup cost that is incompatible with the iteration speed architects need at early-stage design @brownDesignVariableAnalysis2019. Stavrakakis et al. addressed this cost by developing CFD-informed surrogate models for optimizing window openings, but their model remained single-zone @stavrakakisOptimizationWindowopeningsDesign2012. In our review of the literature, we found that most CFD studies do not engage the everyday layout iteration architects carry out during the earlier stages of design.
 
 Reduced-order models of interior pressure networks bridge this gap: they resolve airflow between zones at lower computational cost than CFD, while capturing the interior structure that geometrically under-resolved models omit. The Airflow Network (AFN) plug-in for EnergyPlus, a widely used simulation tool, solves simplified heat transfer and pressure network equations across zones connected by doors and windows, enabling designers to study how interior layout affects airflow and thermal performance at a pace more amenable to design iteration. The AFN requires pressure coefficients at inlets and outlets as inputs which can be computed using empirical correlations, CFD, or measurement. In validation studies with known pressure coefficients, Gu found errors within 10% when comparing between AFN simulation results and measurements @guAirflowNetworkModeling2007. Johnson et al. compared AFN to analytical models and found the largest discrepancies under single-sided and buoyancy-driven ventilation scenarios @johnsonPerformanceEvaluationNetwork2012.
 
-== Integrating physical models into the design process
+=== Integrating physical models into the design process
 
 While energy models can help designers incorporate physics-informed decision-making due to their rapid run-times and relative accuracy, authoring them remains challenging @tianAdoptionBuildingEnergy2018. Creating EnergyPlus models requires detailed Input Data Files (IDFs) that specify geometric and thermal attributes of every surface, making manual authoring time-consuming and error-prone @bigladdersoftwareInputOutputReference2022 @gaoBuildingInformationModelling2019. Two software directions have emerged to reduce this burden: graphical user interfaces that link CAD models to simulation parameters (e.g., SketchUp-OpenStudio, Rhino-Grasshopper), and BIM-to-BEM (BIM2BEM) pipelines that translate building information models into building energy models @wangAutomatedScalableBIM2BEM2026 @lilisAutomatedGenerationBuilding2026 @lilisAutomaticGenerationSecondlevel2017.
 
@@ -28,7 +28,7 @@ Beyond model authoring, designers iterate on designs and compare them as decisio
 
 To support comparison, tools such as `Eppy` and `eplusr` connect EnergyPlus IDFs to the Python and R scientific-computing ecosystems, enabling users to manipulate and analyze models in widely-used languages @philipSantoshphilipEppy2025 @jiaEplusrFrameworkIntegrating. However, these tools do not help with the geometric authoring of a building, an area where CAD and BIM-based systems excel. `GeomEppy`, a Python project that extends `Eppy`, allows users to describe a zone at a time using parameters such as height and width @bullGeomEppy2016, but users must still manually extract and track the dimensions of each zone. Consequently, no existing tool combines automated authoring with the analytical and comparison workflows designers need.
 
-== Summary of gaps and approach
+=== Summary of gaps and approach
 
 In summary, existing approaches to producing early-stage building energy models fall short in four ways:
 

@@ -1,3 +1,4 @@
+#set heading(numbering: none)
 = Introduction
 // may be missing: why now? before could get away with not knowing about the flow, but hot climate means incremental imporvements matter..
 

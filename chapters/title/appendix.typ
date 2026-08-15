@@ -1,6 +1,8 @@
-= Sensitivity analysis by weather subset <sec:app-sens-conditional>
+= Appendix
 
-== Flow rate
+== Sensitivity analysis by weather subset <sec:app-sens-conditional>
+
+=== Flow rate
 
 #figure(
   include "/tables/appendix/factor_deltas_flow_north.typ",
@@ -30,7 +32,7 @@
   supplement: [Table],
 ) <tab:factor-deltas-flow-night>
 
-== Temperature
+=== Temperature
 
 #figure(
   include "/tables/appendix/factor_deltas_temp_north.typ",

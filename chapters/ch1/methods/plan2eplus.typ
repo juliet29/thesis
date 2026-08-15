@@ -1,4 +1,4 @@
-== `plan2eplus`: Creating Airflow Network-enabled energy models <sec:plan2eplus>
+=== `plan2eplus`: Creating Airflow Network-enabled energy models <sec:plan2eplus>
 
 `plan2eplus` is designed to convert the geometry and adjacency data from `svg2plan` into Airflow Network-enabled EnergyPlus models. Users interact with `plan2eplus` through a single Python object, the `EzCase`, which accepts typed representations of building elements (rooms, subsurfaces, construction sets) and produces a valid EnergyPlus model. The use of these typed representations and structured file formats (JSON, YAML) for data transfer between the modules makes it possible for users to bring geometry from different pipelines. Users can also provide EnergyPlus Weather Files (EPWs), which provide data about a location's climate.
 
@@ -7,7 +7,7 @@
   caption: [`plan2eplus` presents a linear method for authoring EnergyPlus models. Using the `EzCase` object, users can pass in a variety of Python objects that match clearly defined user interfaces.],
 ) <fig:usint>
 
-=== Creating the geometry
+==== Creating the geometry
 
 To create the geometry needed for an energy model, users can pass a list of `Room` objects to the EzCase class (@fig:usint (1)). `Room` objects are at minimum defined by their coordinates and height. The coordinate defines the boundary of a new EnergyPlus zone, while the height parameter is used to convert the geometry into 3D.
 
@@ -17,13 +17,13 @@ To assign this information to each surface, `plan2eplus` relies on `GeomEppy`, a
 
 After the main geometry has been successfully initialized, users can add subsurfaces (@fig:usint (2)). `Subsurface` objects can be created by passing in a list of `Edge` objects and a dictionary of `Detail`s. `Edge`s are defined by two space names, and tell `plan2eplus` that there should be some sort of subsurface between the zones with these names. The `Detail` tells EnergyPlus how to create the relevant subsurface, specifying the geometric and physical properties.
 
-=== Integrating materiality
+==== Integrating materiality
 
 To describe the materiality of the EnergyPlus model after all the geometry has been added, users can use `ConstructionSet` objects (@fig:usint (3)). The idea of a `ConstructionSet` aligns with interfaces present in the OpenStudio and the Ladybug tools, additional open-source frameworks for authoring EnergyPlus models. A `ConstructionSet` takes advantage of the reality that constructions often play a very specific role in a building. An external wall, which provides the first line of defense from the ambient climate, may have more insulating materials than internal walls, which separate programmatic functions. Rather than having to assign a construction to each surface and subsurface, a `ConstructionSet` allows users to assign a given construction to groups of surfaces and subsurfaces based on their purpose. In `plan2eplus`, `Construction` objects are composed of layers of `Materials`, which in turn are listings of thermal and visual properties.
 
 Describing materials and constructions can be tedious. `plan2eplus` simplifies this, allowing users to select from the datasets of materials and constructions that come packaged with every EnergyPlus installation.
 
-=== Activating the Airflow Network
+==== Activating the Airflow Network
 
 After constructions are added, EnergyPlus will be able to complete a simulation successfully. All the components discussed thus far will be used to calculate the impacts of heat transfer. However, there will be no explicit accounting for heat that is transferred by the mixing of air between zones or between the plan and the external environment. To enable this functionality, and also consider the impact of wind-driven ventilation, the Airflow Network (AFN) must be used. The multi-zone AFN model determines the volume of air transferred between rooms and the environment by examining the pressure difference between nodes associated with each room and each exterior facade. The flow is calculated along linkages, typically doors and windows, that connect these nodes into a network. The pressure differences across linkages and between nodes are calculated using Bernoulli's equation @u.s.departmentofenergyEnergyPlusVersion24102024.
 
@@ -37,7 +37,7 @@ One critical point is how the AFN computes the external pressure coefficients, $
 
 To assess the viability of our Airflow Network algorithm, we compare the fidelity of plan2eplus-generated IDFs against a natural-ventilation example that ships with the EnergyPlus installation in @sec:validation.
 
-=== Parametric campaigns and analysis
+==== Parametric campaigns and analysis
 
 `plan2eplus` moves beyond authoring single models by supporting parametric exploration of the design space, a common need in early-stage design @muellerComputationalExplorationStructural2014. Users declare parameters through a lightweight Python interface. These parameters can include geometric changes such as room dimensions, subsurface changes such as window sizes, and material changes such as construction sets. `plan2eplus` generates one case per parameter combination and writes each to its own directory alongside a metadata file describing how it differs from its neighbors. This extends existing tools such as JEPlus @wilcoxenJeplus2024 by enabling parameterization across both geometry and typical building parameters within a single campaign, and makes campaigns reproducible from the metadata records.
 

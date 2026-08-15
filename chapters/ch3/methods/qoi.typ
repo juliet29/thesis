@@ -1,10 +1,10 @@
-== Developing a quantity of interest for plan classification
+=== Developing a quantity of interest for plan classification
 
 In order to determine what design metrics are critical for creating high-performing plans, we need to create a quanitiy of interest to distingish plan performance in terms of ventilation.
 // As descrived in the lit review, Existing metrics such as natual ventilation potential are more concerned with the climate than the actual design of the building. Studies such as Yoon's which do consider vuilding design consider changes to the materials. Others ascribe a minimum ACH / ventiation per occupant in certain kinds of rooms. This is room dependnet, and offers a binary metric based on situaltion speficic assumptions that may change for varying climates, ie, non-generalizable. However, if layout optimization is of interest, no work has been ddone to do this.
 Therefore, need a metric that can summarize a plan's ability to coordinate ventilation, while honoring the role that the layout may play in altering that ventialtion. Simply taking a space- and time- averaged ventialtion may make it difficult to disambiguate the distinct and yet-to-be-known design mechanisms at play.
 
-=== Quantity of interest
+==== Quantity of interest
 
 One key to achivieng such a metric is acknowledging that the flow rates observed within a plan are a function of the layout and changing boudnary conditions. Each boundary condition creates flow outcomes that are slightly different, but related in a physical manner. The key drivers of the changing boundary conditions as far as the flow rate is concerned are the external temperature, wind speed, and wind direction. All three of these variables are driven by atmospheric boundary layer effects / diruanl relationships, as observed in chapter two (TODO: elaborate). Given that the openings are at the same height within a given plan, we expect temperture effects to be less significant. We also expect the increases in wind speed to maginfiy existing patterns, where as changes in wind direction would materially alter patterns by chanaging the spatial distribution of wind pressure across relevant facades. We therefore use the following dimensionless flow rate in order to describe the zonal flow rates, which we would like to be a function of the wind speed only.
 $ Q*_"zone"(theta) = x/y $.
@@ -13,7 +13,7 @@ We expect similar wind directions to have produce simialr wind patterns, and thu
 
 In order to create a quanitty of interest that can apply to the entire plan, we consider the $N$ rooms with the the highest flow rates. We sort from low to high values, so that the ordering / names of the plans does not change the ouceomes. We choose $N$ to maximize the number of rooms that can be considered while ensuring that each plan that is studied gets the same number of rooms. From analyzing the distribution of rooms in the geometrically-processed dataset, we can see that the best $N$ is 5. // TODO: review!
 
-=== Creating classifications
+==== Creating classifications
 
 Our quantity of interest that we use to distinguish the flow rates in plans is just an array  of the top 5 wind-direction binned median flow rates observed in a plan. For, each wind direction, each plan is an observation with five features. To visualize this 5-dimensional dataset, apply the TSNE algoittm, which is a method for studying possible clusters in high-dimensional datasets (TODO: cite skklearn, and actual algo paper). It projects the data into a one or two -dimensional vector space that magnifies the difference between potential clusters. The results of the clustering is given in the results.
 

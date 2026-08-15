@@ -1,4 +1,4 @@
-= Chapter 2: AURA Case Study"
+= AURA Case Study
 
 #include "/chapters/ch2/intro.typ"
 

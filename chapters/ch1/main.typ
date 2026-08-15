@@ -1,4 +1,4 @@
-= Chapter 1: AURA Workflow
+= AURA Workflow
 
 #include "/chapters/ch1/intro.typ"
 #include "/chapters/ch1/methods/methods.typ"

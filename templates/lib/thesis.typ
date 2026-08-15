@@ -1,105 +1,6 @@
-
-#let title-page(
-  title: none,
-  author: none,
-  previous-degrees: (),
-  degree: none,
-  program: none,
-  campus: none,
-  month: none,
-  year: none,
-) = [
-  #set align(center + horizon)
-
-  #grid(
-    rows: 1fr,
-    gutter: (auto, 1fr, 1fr, auto),
-    upper(title),
-    [
-      by
-
-      #upper(author)
-
-      #(
-        previous-degrees
-          .map(degree => [
-            #degree.abbr, #degree.institution, #degree.year \
-          ])
-          .join()
-      )
-    ],
-    [
-      A DISSERTATION SUBMITTED IN PARTIAL FULFILLMENT OF \
-      THE REQUIREMENTS FOR THE DEGREE OF
-
-      #upper(degree)
-      #v(1.5em)
-      in
-      #v(1.5em)
-      THE FACULTY OF GRADUATE AND POSTDOCTORAL STUDIES
-
-      (#program)
-    ],
-    [
-      THE UNIVERSITY OF BRITISH COLUMBIA
-
-      (#campus)
-    ],
-    [
-      #month #year
-
-      #sym.copyright #author, #year
-    ],
-  )
-]
-
-#let committee-page(
-  title: none,
-  author: none,
-  degree: none,
-  program: none,
-  examining-committee: (),
-  additional-committee: (),
-) = [
-  The following individuals certify that they have read, and recommend to the
-  Faculty of Graduate and Postdoctoral Studies for acceptance, the dissertation
-  entitled:
-
-  #text(title, weight: "bold")
-
-  submitted by #text(author, weight: "bold") in partial fulfilment of the
-  requirements for the degree of #degree in #program.
-
-  #v(1em)
-  #text("Examining Committee:", weight: "bold")
-
-  #(
-    examining-committee
-      .map(member => [
-        #text(member.name, weight: "bold"), #member.title, #member.department,
-        #member.institution \
-        #member.role
-        #v(0.1em)
-      ])
-      .join()
-  )
-
-  #if additional-committee.len() > 0 [
-    #v(1em)
-    #text("Additional Supervisory Committee Members:", weight: "bold")
-
-    #(
-      additional-committee
-        .map(member => [
-          #text(member.name, weight: "bold"), #member.title, #member.department,
-          #member.institution \
-          #member.role
-          #v(0.1em)
-        ])
-        .join()
-    )
-  ]
-]
+#import "title-page.typ": title-page
+#import "committee-page.typ": committee-page
+#import "chapter-title.typ": chapter-title
 
 // All arguments are named because there are too many of them.
 // Typst makes named arguments optional, so I have filled all non-optional
@@ -134,12 +35,18 @@
   // Bibliography is not optional even though it is `none` here. See the comment
   // below.
   bibliography: none,
-  appendices: none,
+  // appendices: none,
   body,
 ) = {
+  // Whole document format
   set document(title: title, author: author)
   set page(width: 8.5in, height: 11in, number-align: right)
-  set text(font: "Libertinus Serif", size: 12pt)
+  set text(font: "New Computer Modern", size: 12pt)
+
+  // Figure captions
+  show figure.caption: set text(size: 10pt)
+  show figure: set block(breakable: false)
+
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     it
@@ -181,11 +88,11 @@
   heading("Abstract")
   abstract
 
-  heading("Lay Summary")
-  lay-summary
-
-  heading("Preface")
-  preface
+  // heading("Lay Summary")
+  // lay-summary
+  //
+  // heading("Preface")
+  // preface
 
   show outline: set heading(outlined: true)
   // Relative length indentation is needed because of the "Supplement" used for
@@ -239,8 +146,18 @@
   set page(numbering: "1")
   context counter(page).update(1)
 
-  set heading(numbering: "1.")
-  body
+  set heading(numbering: (..numbers) => {
+    let levels = numbers.pos()
+    if levels.len() == 1 {
+      "Chapter " + str(levels.first()) + ":"
+    } else {
+      levels.map(str).join(".")
+    }
+  })
+  {
+    show heading.where(level: 1): chapter-title
+    body
+  }
 
   // The bibliography is not optional, but using the same pattern as the other
   // non-optional sections (default to random refs to make users aware) would
@@ -251,33 +168,5 @@
     heading("Bibliography")
   }
   bibliography
-
-  if appendices != none and appendices != [] {
-    heading("Appendices", numbering: none)
-    // Given that the appendices heading has no numbering, the following
-    // appendices will inherit the subsection counter from the previous section.
-    counter(heading).update(0)
-
-    set heading(
-      // Allow users to write each appendix as a level 1 heading, but then treat
-      // them magically as level 2 under the "Appendices" (level 1) heading.
-      offset: 1,
-      // See https://stackoverflow.com/a/79734315/17729094
-      numbering: (_, ..rest) => "Appendix " + numbering("A:", ..rest),
-      supplement: [Appendix],
-    )
-    // Each appendix should start on a new page, but the first one should not
-    // start with a pagebreak i.e. it should be right after the "Appendices"
-    // heading.
-    let s = state("after-first", false)
-    show heading.where(level: 2): it => {
-      if s.get() {
-        pagebreak(weak: true)
-      }
-      it
-      s.update(true)
-    }
-
-    appendices
-  }
+}
 }

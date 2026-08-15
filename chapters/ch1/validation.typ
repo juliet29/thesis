@@ -1,10 +1,10 @@
-= Validation <sec:validation>
+== Validation <sec:validation>
 
 In this section, we validate the robustness of the `svg2plan` algorithm, testing its ability to produce valid geometry when suboptimal inputs are given, how the algorithm changes input geometry, and the impact of these changes on energy model outputs. We also validate that `plan2eplus` produces outputs that would be expected of an EnergyPlus model authored in a more conventional manner.
 
 As AURA is built around EnergyPlus and its Airflow Network model, a well-established analytical framework that has been validated against field measurements, we do not perform additional validation of its modeling assumptions, but instead direct readers to these references: @guAirflowNetworkModeling2007 @johnsonPerformanceEvaluationNetwork2012 @andelkovicExperimentalValidationEnergyPlus2016a @pereiraSensitivityAnalysisValidation2014.
 
-== `svg2plan` validation <ssec:svg-validation>
+=== `svg2plan` validation <ssec:svg-validation>
 
 To assess the robustness of the `svg2plan` algorithm, we considered the impact of malformed user inputs. Specifically, we randomly chose a handful of zones in each plan and applied a shrinkage factor of 10, 20, and 30% to each zone. We repeated this experiment 10 times and recorded the number of times the module failed to produce a valid result. For valid simulations, we also recorded the change in the area and shape factor of each zone in the plan.
 
@@ -40,7 +40,7 @@ Finally, we examine the impact of changes to area and shape factor on the temper
   supplement: [Table],
 ) <tab:energy-validation>
 
-== `plan2eplus` validation <ssec:eplus-validation>
+=== `plan2eplus` validation <ssec:eplus-validation>
 
 To validate the `plan2eplus` pipeline, we compare a model created with `plan2eplus` to the "AirflowNetwork3zVent.idf" case shipped with installations of EnergyPlus 22.1. The model does not make use of an HVAC system, but rather relies on natural ventilation, making it a good basis of comparison for our case.
 

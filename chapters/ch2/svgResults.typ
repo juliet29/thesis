@@ -1,8 +1,8 @@
-= Results <sec:results>
+== Results <sec:results>
 
 In this results section, we showcase the efficacy of our methodology for replicating floor plans and automatically generating EnergyPlus models with valid Airflow Networks. We first demonstrate the replication process in action for Plan C in our case study. Next, we perform a comparative analysis of the thermal performance of all three floor plans in our case study, using a point-in-time figure to show the diverse flow behavior of the three plans and relating this to the thermal performance of the plans over the entire cooling season. Finally, we perform a sensitivity analysis to determine how the impact of floor plans on thermal and flow behavior compares with the impacts of altering construction materials, window sizes, and door operation schedules.
 
-== Replication process results
+=== Replication process results
 
 #figure(
   image("/figures/ch2/results/geom_stages_c.png", width: 100%),

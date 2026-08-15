@@ -1,8 +1,8 @@
-= Discussion <sec:discussion>
+== Discussion <sec:discussion>
 
 In this section, we ground our contributions and results in the wider literature, before assessing the limitations of AURA and avenues for future work.
 
-== Layout in context of other design interventions
+=== Layout in context of other design interventions
 
 Following the sensitivity analysis, we conclude that layout design is an intervention comparable in magnitude to the interventions typically considered in early-stage design. Switching layouts produced flow-rate spreads of 0.29~m³/s across all three plans, matching or nearly matching the largest of the three other interventions in each case. For plan-averaged temperature, layout was the largest factor in plans B and C (0.32~°C), and second only to door operation in plan A.
 
@@ -18,7 +18,7 @@ Across the three plans in our case study, which intervention most affected therm
 
 More broadly, larger windows did not uniformly improve thermal performance across our cases. A plan's ability to move air from the facade into interior spaces sets an upper bound on what larger windows can achieve, so facade changes alone may not be sufficient when interior connectivity is weak. These results suggest that designers may benefit from first assessing where a candidate layout's ventilation depends on interior doors, and then ranking interventions accordingly. This assessment sequence, incorporating an understanding of connectivity into the process of ranking interventions, offers architects a physically grounded procedure that can complement other early-stage design methods.
 
-== AURA in practice: integration and viability
+=== AURA in practice: integration and viability
 
 A key benefit of AURA is a programmatic way of creating energy models, affording opportunities for more robust analysis. Given an input sketch and adjacencies, AURA eliminates the additional steps of manually specifying geometries, placing doors and windows, placing constructions, and determining which rooms and surfaces should be included in the Airflow Network. It also reduces the burden of specifying connectivity relationships by producing a pre-populated list of adjacencies users can down-select from. Although the exact burden of these tasks has not been documented to date, it is implicit from the reliance on geometrically under-resolved models that are prevalent in the building thermal performance literature as noted in independent reviews by Du, Shi, and Tian @duGapsRequirementsAutomatic2020 @shiReviewBuildingEnergy2016 @tianAdoptionBuildingEnergy2018. User studies would help fill this documentation gap. Measuring both the time cost of manual model-building and the practical usefulness of tools like AURA to working architects would guide future development toward the workflow bottlenecks that matter most.
 
@@ -26,7 +26,7 @@ An important consideration is the practical integration of AURA into existing de
 
 Given that AURA is an open-source tool that builds on an open-source software stack, we also discuss its future viability. Mainly, we see AURA as anchored on two key technologies: the SVG file format and EnergyPlus. Both have been in wide use for more than two decades, continue to be actively maintained, and expose stable APIs. As an open-source tool, we anticipate that users who find value in AURA will contribute to its maintenance and to upgrades as the Python programming language itself evolves.
 
-== Limitations <sec:limitations>
+=== Limitations <sec:limitations>
 
 We also highlight the following limitations regarding our work. Our case study was designed to showcase AURA rather than provide generalizable claims about all floor plans. As such, we considered one climate well-suited for natural ventilation and three floor plans with varying levels of complexity. The climate in the location we studied, Palo Alto, experiences a diurnal swing between warm days and cool nights. This enables night-flush cooling that drives most of the layout effect on temperature (see @tab:factor-deltas-temp-night). In climates where nights remain warm, the night-flush mechanism would close and alter the expected findings. The observations we have made would need further investigation across a larger set of floor plans and climates in order to provide generalizable guidelines. AURA, as an analytical tool, can support such future analysis.
 
@@ -34,11 +34,11 @@ We also consider a maximal ventilation case in our initial case study: leaving a
 
 Our analysis focuses on the cooling season. In heating seasons, the assumption of always-open windows would be less representative, as occupants must balance natural ventilation requirements with heating energy needs. In transitional seasons, the priority and effectiveness of natural ventilation would fall between these extremes. These seasonal variations would necessitate different modeling assumptions and potentially lead to different conclusions.
 
-== Future Work <sec:future_work>
+=== Future Work <sec:future_work>
 
 Our results demonstrate the promise of this approach, but several directions for future work remain, spanning research and tool development.
 
-=== Research directions
+==== Research directions
 
 Two directions would strengthen the scientific reach and validity of the observations reported here.
 
@@ -46,7 +46,7 @@ Expanding this analysis to a broader range of layouts would produce more general
 
 A related concern is the fidelity of the underlying physics when a building has complex boundary geometry or is located in an urban area. The accuracy of the Airflow Network is dependent on specified pressure coefficients. Empirical correlations poorly capture non-rectangular building shapes or dense urban contexts, and full CFD provides accurate values but is too resource-intensive for routine use in design. Hybrid workflows that extract pressure coefficients from CFD runs and feed them to AFN could produce accurate values more quickly, at a pace more appropriate for design iteration.
 
-=== Tool directions
+==== Tool directions
 
 Three directions would extend AURA's usability and reach.
 
@@ -60,7 +60,7 @@ Building on these automation improvements, connecting AURA to generative floor-p
 
 Together, these directions would strengthen the scientific claims of this work and extend AURA's reach as a tool for early-stage design analysis.
 
-= Conclusions <sec:conc>
+== Conclusions <sec:conc>
 
 In this work, we introduced AURA, a methodology for replicating architectural floor plans and translating them into AFN-enabled EnergyPlus models to study airflow and thermal performance. Our approach enables the automated extraction of vector representations of room geometries and connectivity graphs, which serve as the foundation for generating simulation-ready models. We demonstrated the effectiveness of this pipeline by reconstructing multiple existing floor plans and detailing the process for one representative example.
 
@@ -68,6 +68,6 @@ Using the AFN-enabled EnergyPlus models, we found that, within our case study of
 
 These findings underscore the importance of considering airflow pathways early in the design process. By lowering the barrier to creating simulation-ready models from common design artifacts such as PDFs or image files, AURA supports rapid evaluation of design alternatives. This capability is particularly valuable in early-stage design, where precedent-based exploration and iteration are common, and where performance-driven insights can meaningfully influence design decisions. The ability to quickly generate and modify models also supports continued exploration as designs evolve, enabling practitioners to test new hypotheses without significant modeling overhead.
 
-= Code and data availability
+== Code and data availability
 
 The code and data used to perform this study are archived on Zenodo (https://doi.org/10.5281/zenodo.21466574) @nwagwuume-ezeokeJuliet29AuraAURA2026. The supporting `svg2plan` and `plan2eplus` frameworks are referenced as dependencies of the archived code.

@@ -1,13 +1,10 @@
-#import "templates/lib.typ": thesis
+#import "templates/template.typ": thesis
 
 #show: thesis.with(
   // Avoid using scientific symbols or Greek letters; spell out the words.
-  title: [
-    Advanced Studies on the Optimization of Thesis Title Generation Algorithms
-    for Maximum Perceived Depth and Minimum Reviewer Scrutiny
-  ],
+  title: [Integrating physics-based surrogate models into early-stage design for natural cooling],
   // Should be the name under which you are registered at UBC.
-  author: "Daniel Duque",
+  author: "Juliet Nwagwu Ume-Ezeoke",
   // Optional to list these. If listed, must have a degree (abbreviated, e.g.
   // MSc, BSc), institution and graduation year.
   previous-degrees: (
@@ -29,11 +26,11 @@
   degree: "Doctor of Philosophy",
   // The specific graduate program in which you are registered. Check
   // SSC/Workday to confirm your program name.
-  program: "Physics",
+  program: "Civil and Environmental Engineering",
   // Vancouver or Okanagan.
-  campus: "Vancouver",
+  campus: "Stanford University",
   // The month and year in which your thesis is accepted.
-  month: "October",
+  month: "November",
   year: "2026",
   // Include all committee members. For supervisory committee members who were
   // not part of the examining committee, include them below under
@@ -42,18 +39,25 @@
   // to be listed in the committee page.
   examining-committee: (
     (
-      name: "John Doe",
-      title: "Research Scientist",
-      department: "Physical Sciences Division",
-      institution: "TRIUMF",
-      role: "Research Co-supervisor",
+      name: "Rishee Jain",
+      title: "Professor",
+      department: "Civil and Environmental Engineering",
+      institution: "Stanford University",
+      role: "",
     ),
     (
-      name: "Jane Doe",
+      name: "Catherine Gorlé",
       title: "Professor",
-      department: "Department of Chemistry",
-      institution: "UBC",
-      role: "Academic Co-supervisor",
+      department: "Civil and Environmental Engineering",
+      institution: "Stanford University",
+      role: "",
+    ),
+    (
+      name: "Sarah Billington",
+      title: "Professor",
+      department: "Civil and Environmental Engineering",
+      institution: "Stanford University",
+      role: "",
     ),
   ),
   additional-committee: (),
@@ -63,63 +67,48 @@
   abstract: include "/chapters/title/abstract.typ",
   // lay-summary: include "./preliminary_pages/lay_summary.typ",
   // preface: include "./preliminary_pages/preface.typ",
-  // These are optional. You can:
-  // - Delete these lines if you want to omit them.
-  // - Write them by hand either here in a content block or in a separate file.
-  // - Use e.g. the `glossarium` or similar packages to handle these for you and
-  //   include the generating functions here.
   list-of-symbols: none,
   glossary: none,
   acknowledgments: include "/chapters/title/acknowledgements.typ",
   dedication: none,
   bibliography: bibliography("dissert.bib"),
-  // Also optional. If you don't have any appendices, you can delete this.
-  // Same as all other sections, you can just include the content here from a
-  // separate file.
-  appendices: [
-    = First
-    #lorem(100)
-
-    = Second
-    #lorem(100)
-  ],
 )
-#set document(
-  title: "AURA: Automated Universal floor plan Replication for Airflow and thermal analysis",
-  author: ("Juliet Nwagwu Ume-Ezeoke", "Catherine Gorlé", "Rishee K. Jain"),
-)
-#set page(paper: "a4", margin: 2.5cm, numbering: "1")
-#set text(font: "New Computer Modern", size: 11pt, lang: "en", region: "us")
-#set par(justify: true, first-line-indent: (amount: 1.2em, all: true))
-#set heading(numbering: "1.1")
-
-#show figure.caption: set text(size: 9pt)
-#show figure: set block(breakable: false)
-
-#align(center)[
-  #text(size: 17pt, weight: "bold")[
-    AURA: Automated Universal floor plan Replication for Airflow and thermal analysis
-  ]
-
-  #v(0.6em)
-  #text(size: 11pt)[
-    Juliet Nwagwu Ume-Ezeoke, Catherine Gorlé, Rishee K. Jain
-  ]
-
-  #v(0.2em)
-  #text(size: 9pt, style: "italic")[
-    Department of Civil and Environmental Engineering, Stanford University, Stanford, California, USA
-  ]
-
-  #v(0.2em)
-  #text(size: 9pt)[#link("mailto:jnwagwu@stanford.edu")[jnwagwu\@stanford.edu]]
-]
-
-#v(1em)
-
-
-#v(1em)
-
+// #set document(
+//   title: "AURA: Automated Universal floor plan Replication for Airflow and thermal analysis",
+//   author: ("Juliet Nwagwu Ume-Ezeoke", "Catherine Gorlé", "Rishee K. Jain"),
+// )
+// #set page(paper: "a4", margin: 2.5cm, numbering: "1")
+// #set text(font: "New Computer Modern", size: 11pt, lang: "en", region: "us")
+// #set par(justify: true, first-line-indent: (amount: 1.2em, all: true))
+// #set heading(numbering: "1.1")
+//
+// #show figure.caption: set text(size: 9pt)
+// #show figure: set block(breakable: false)
+//
+// #align(center)[
+//   #text(size: 17pt, weight: "bold")[
+//     AURA: Automated Universal floor plan Replication for Airflow and thermal analysis
+//   ]
+//
+//   #v(0.6em)
+//   #text(size: 11pt)[
+//     Juliet Nwagwu Ume-Ezeoke, Catherine Gorlé, Rishee K. Jain
+//   ]
+//
+//   #v(0.2em)
+//   #text(size: 9pt, style: "italic")[
+//     Department of Civil and Environmental Engineering, Stanford University, Stanford, California, USA
+//   ]
+//
+//   #v(0.2em)
+//   #text(size: 9pt)[#link("mailto:jnwagwu@stanford.edu")[jnwagwu\@stanford.edu]]
+// ]
+//
+// #v(1em)
+//
+//
+// #v(1em)
+//
 
 // BODY -------------------------------->
 #include "/chapters/intro/intro.typ"

@@ -1,8 +1,8 @@
-= Case Study <sec:case_study>
+== Case Study <sec:case_study>
 
 This case study is designed to demonstrate how AURA can be used to study the thermal performance of naturally ventilated space layouts. We investigate the following questions: First, what impact do layouts have on the ability of buildings to facilitate natural cooling? Second, how does the impact of layouts compare to parameters that are more frequently studied in building energy optimization studies?
 
-== Floor plans
+=== Floor plans
 
 For this case study, we analyze the layouts of three self-contained apartment units taken from real blueprints. We choose to study apartment units as opposed to single-family homes because of the accelerating global urbanization processes creating demand for multifamily housing @ritchieUrbanization2024. Multifamily residences produce unique programmatic challenges for accommodating cross-ventilation, which is known to provide greater ventilation than single-sided or corner ventilation @zhongSinglesidedNaturalVentilation2022. This is because individual dwelling units must be configured to fit into the larger building program, making it difficult to evenly distribute windows. The use of replicated, rather than simply generated, plans allows us to study the outcomes of a design process where architects have already wrestled with these challenges and succeeded in meeting code requirements.
 
@@ -27,7 +27,7 @@ The floor plans in the study are anonymized and will be referred to as plans A, 
   caption: [Characteristics of case study floor plans.],
 ) <Tab:fps>
 
-== Setup and quantities of interest for layout comparison
+=== Setup and quantities of interest for layout comparison
 
 First, we conduct an exploratory study to see how various quantities of interest related to natural cooling change in response to changes in layout.
 
@@ -41,7 +41,7 @@ To focus explicitly on the impacts of layouts, we make the following modeling si
 
 This simplification of door and window sizes is not unusual, given that the design of these elements is typically standardized within regions based on building codes and what is available from manufacturers. Keeping doors and windows open all the time allows us to understand the effects of a maximalist ventilation regime. During the early stages of design, it is difficult for designers to anticipate how users will interact with windows and doors. Assuming that each floor plan under comparison will be occupied by the same users, we adopt assumptions that introduce the least noise into the comparison of floor plan behavior.
 
-=== Weather and analysis period
+==== Weather and analysis period
 
 For the analysis, we use an EnergyPlus Weather file for the city of Palo Alto, California with observations from 2024 @californiameasurementadvisorycouncilCaliforniaWeatherFiles2025. We examined the relative performance of each floor plan over the course of the cooling season. To determine which months to include in the cooling season, we analyzed the weather file to find months with elevated mean temperatures compared to the rest of the year. We determined the cooling season began in July and ended in October.
 
@@ -54,7 +54,7 @@ In order to characterize the key site variables for the duration of the study pe
 
 From the figure, we see that there are notable temperature swings between night and day, with an 8--10~°C difference between night and day. Nights are particularly cold, with temperatures frequently going below 15~°C. Wind speed similarly displays large swings, with nighttime wind speeds being 4-6 m/s less than their daytime counterparts. The wind direction remains more consistent throughout the day, with winds typically coming from the northwest.
 
-=== Quantities of interest <ssec:qoi>
+==== Quantities of interest <ssec:qoi>
 
 Existing metrics for assessing naturally ventilated buildings demand assumptions about occupants' preferred states of thermal comfort @yoonDynamicMetricsNatural2020. However, other work has highlighted the adaptive nature of thermal comfort @maAdaptiveBehaviorDifferent2021 @bragerThermalAdaptationBuilt1998 @heschongThermalDelightArchitecture1979. Occupant preferences are quite difficult to assess, and may even change in response to changing temperature over the course of the day.
 
@@ -68,7 +68,7 @@ To develop metrics that can be compared across plans, we first consider the diff
 
 *Temperature.* Finally, to consider the impacts of plans on temperature, we study the "Zone Mean Air Temperature", averaged across all the spaces in the plan. Naturally ventilated buildings typically track the external temperature closely, so to understand how much each plan deviates, we also study the difference between the mean zone and the ambient temperature. We compute the metric such that the value is positive when the indoor temperature is greater than the outdoor temperature. Ideally, the temperature within a plan is cooler or not much greater than the ambient.
 
-=== Setup and quantities of interest for sensitivity analysis: Layouts vs other interventions <ssec:sensitivity>
+==== Setup and quantities of interest for sensitivity analysis: Layouts vs other interventions <ssec:sensitivity>
 
 After studying how the selected plans perform on various quantities of interest, our next objective is to place the effect of layout in the context of other design levers a practitioner typically has at early-stage design, given realistic per-parameter ranges. For each of the plans under study, we consider:
 

@@ -1,4 +1,4 @@
-= Methods <sec:methods>
+== Methods <sec:methods>
 
 In this section, we describe the two components of AURA: `svg2plan`, which performs geometric reconciliation, and `plan2eplus`, which authors Airflow Network-enabled energy models. AURA's two-step approach can be contrasted with BIM2BEM pipelines, which typically simplify over-specified, semantically rich building models into energy models @lilisAutomatedGenerationBuilding2026. AURA solves the inverse problem: enriching under-specified sketches with sensible defaults suitable for early-stage design. At this stage, users are unlikely to have committed to specific construction or design details, but still require the flexibility to change and compare these choices.
 

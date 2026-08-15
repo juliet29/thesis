@@ -1,6 +1,6 @@
 This chapter introduces a procedure for deriving rules of thumb for architectural design from a large dataset of floor plans. The AURA methodology described in chapters one and two is applied to calculate infromation about   flow rates. Rules of thumb are thus created to then distinguish the design variables that lead to higher and lower performance. Performance for floor plans must be treated carefully, as the most straightforward approach, where zone flow rates are aveareged across the entire plan may erese valuable information about the layout mecahnisms that drive the flow. Also need careful representaion of geometry...
 
-== Background
+=== Background
 Rules of thumb / generalizable guidelines are valuable in design practive because they allow designers to apply intuitive logic to the way their designs operate before they even realize sketches. // TODO: better description of this..
 They are present in architecture and building engineering in the followin forms:.. Embodied in vernacular practice that dominate a location's aesthetic / prevailing design culture, which embed climatic considreations with available resources, ie white walls in Greece, adobe forms in Mexico, traditional ways of laying out the home..
 

@@ -1,4 +1,4 @@
-= Introduction
+== Introduction
 
 Physics-based simulation of urban wind is accurate but slow. Designers therefore tend to reach for it at the end of the design process, using it to check a decision they have already made instead of to inform one they are still weighing. Our motivation in this work is to help designers integrate physics-informed surrogate modelling into their decision making, at the point where the design choices are still open. In the longer term we would like to leverage agentic workflows that can quickly present a designer with candidate solutions when they are confronted with a question of pedestrian comfort, or when they are weighing different objectives against one another.
 

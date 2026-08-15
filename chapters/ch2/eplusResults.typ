@@ -1,4 +1,4 @@
-== Airflow Network visualization <ssec:afn-viz>
+=== Airflow Network visualization <ssec:afn-viz>
 
 Using AURA, we can produce qualitative, diagnostic visualizations that allow us to better understand pressure-network behavior. In this section, we walk through @fig:airflow, highlighting key mechanisms that inform later quantitative results.
 
@@ -17,11 +17,11 @@ Plan C shares two features with plan B: a large cross-ventilated living space an
 
 Plan C also has a relatively high number of rooms contained in its airflow network. The living space separates these rooms into a southern group, which experiences suction from its leeward connections, and a northern group of windward-facing rooms. This division creates a high pressure difference across the plan, enabling effective ventilation of rooms that are far from the driving wind on the north facade. For instance, the flow into `prim_bed` exceeds that of `bedroom_1` despite `bedroom_1`'s adjacency to the north facade.
 
-== Layout comparison of quantities of interest <ssec:layout-comparison>
+=== Layout comparison of quantities of interest <ssec:layout-comparison>
 
 In this section, we analyze the quantities of interest introduced in @ssec:qoi over the course of the entire cooling season to better understand how the plans perform relative to each other. We present the statistics of these time-varying quantities using box plots. The results are separated for daytime and nighttime based on the observed strong diurnal swings in the weather data in @fig:site. We begin by analyzing pressures, before moving on to ventilation and temperature.
 
-=== Pressure
+==== Pressure
 
 #figure(
   image("/figures/ch2/results/box_pressure.png", width: 100%),
@@ -34,7 +34,7 @@ The distribution of the maximum difference between the total pressure at externa
 
 The distribution of the maximum difference in internal pressure differs across plans. We see that plan C has a wider distribution and higher median internal pressure difference. In @fig:airflow, a snapshot in time, we observed areas of high positive and negative pressure within B, clustered on opposite sides of the plan. The higher median in plan C's distribution suggests that this pattern persists over the simulated time period.
 
-=== Ventilation
+==== Ventilation
 
 #figure(
   image("/figures/ch2/results/box_vent.png", width: 100%),
@@ -47,7 +47,7 @@ For both day and night, we observe a consistent pattern: the space-averaged flow
 
 Plan B and C have more similar distributions of relatively high flow, pointing to the effect of strong ventilation through the north facade. Plan B outperforms Plan C by only a slight margin, which is notable, considering that Plan B has far fewer rooms.
 
-=== Temperature
+==== Temperature
 
 #figure(
   image("/figures/ch2/results/box_temp.png", width: 100%),
@@ -62,11 +62,11 @@ Plan A's low flow rate produces the widest distribution and largest absolute tem
 
 The lag persists into the evening: warm air lingers indoors as outdoor temperatures fall, and by night Plan A remains distinctly warmer than ambient, as reflected in its nighttime distribution. Plans B and C, with higher ventilation rates, track outdoor temperatures more closely.
 
-== Sensitivity analysis: Layouts vs other interventions results <ssec:sensitivity-results>
+=== Sensitivity analysis: Layouts vs other interventions results <ssec:sensitivity-results>
 
 In this section, we compare the influence of layouts to other interventions designers may use to improve building thermal performance. Specifically, we compare the impact of floor plan layout on flow rate and temperature with that of three other interventions: construction materials, window size, and door operations. The cases discussed in the previous section form the baseline in these comparisons. The analysis period for the previous study, the cooling period in Palo Alto, also remains the same. Each factor is perturbed across a range grounded in industry practice (see @ssec:sensitivity); the relative ranking of effects reported below is therefore conditional on these ranges, and we return to this point in @sec:limitations.
 
-=== Ventilation
+==== Ventilation
 
 #figure(
   image("/figures/ch2/results/sens_flow.png", width: 100%),
@@ -84,7 +84,7 @@ In @fig:sens-flow we compare the impact of various interventions on the space-av
 
 In plans A and C, keeping the doors closed for the entire cooling season reduced the time and space-averaged flow rate by 0.33~m³/s and 0.38~m³/s respectively compared to the baseline always-open state. Window size was the second-ranked intervention for both plans, with a spread of 0.26~m³/s in plan A and 0.34~m³/s in plan C. In plan B, window size produced a spread larger than that of any other intervention: a spread of 0.41~m³/s between the largest and smallest window areas. Switching layouts from the best-performing plan (B) to the worst (A) shifted the space-averaged flow rate by 0.29~m³/s, comparable in magnitude to the door-schedule effect in plans A and C and to the window-size effect in plan B.
 
-=== Temperature
+==== Temperature
 
 #figure(
   image("/figures/ch2/results/sens_temp.png", width: 100%),

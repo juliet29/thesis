@@ -1,4 +1,4 @@
-== `svg2plan`: Transforming SVGs into simulation-ready geometry <sec:svg2plan>
+=== `svg2plan`: Transforming SVGs into simulation-ready geometry <sec:svg2plan>
 
 `svg2plan` converts SVG files into geometry that can be passed into an EnergyPlus simulation. It is designed to work with a range of inputs that are the products of early-stage design, i.e., SVGs directly representing conceptual floor plans or drawn over existing blueprints. It executes a deterministic algorithm that produces hole-free geometry. This allows the downstream `plan2eplus` library to infer adjacent surfaces for specifying heat transfer boundaries. Another output is connectivity information, which `plan2eplus` uses to place windows and doors. The geometric core of `svg2plan` includes orthogonalization of near-orthogonal inputs, adjacency inference, and hole-filling.
 
@@ -15,13 +15,13 @@ The methods for SVG manipulation are adapted from @drangProcessingLayeredSVGs202
   caption: [Forming the adjacency graph for a target surface],
 ) <fig:sv2-details>
 
-=== Inputs and assumptions
+==== Inputs and assumptions
 
 To prepare geometry for `svg2plan`, users are expected to mark up the spaces that make up a room, but not the walls in between them. EnergyPlus treats these walls as 1D geometrically, assigning physical properties through materials and constructions for heat transfer calculations. `svg2plan` reads rectangles and paths from an incoming .svg file. It performs initial modifications by scaling pixels to meters using reference lengths provided by the user. It also performs a coordinate transformation, changing from the SVG coordinate system, where growth in the y-axis moves down, to a standard mathematical basis, where growth in the y-axis moves up.
 
 The module assumes that incoming geometry consists of non-overlapping polygons that are closed and orthogonal (consisting of only 90° angles). However, orthogonality is a soft constraint for the user. The module attempts to fix slightly oblique polygons by re-aligning them with the x and y axes. We emphasize that `svg2plan` intentionally does not process polygons with significant curves and angles. The soft-orthogonal constraint strikes a balance between being representative of many typical residential floor plan geometries and keeping the module tractable.
 
-=== Adjacency graphs
+==== Adjacency graphs
 
 The key task of `svg2plan` is to close gaps in user geometry. When users mark up the plan and select only the areas enclosed by rooms, gaps representing the walls remain. The size of these gaps may not be known ahead of time, and users may not be precise in their mark-ups, introducing further uncertainty. `svg2plan` addresses this problem by moving the surfaces of closed polygons to meet their nearest neighbors, effectively eliminating gaps. This is done by first creating two axis-aligned adjacency graphs (representing the x and y axes) that encode the gaps to be eliminated before proceeding with the gap elimination.
 
@@ -31,7 +31,7 @@ To identify the neighbors of a target surface, we first consider candidate neigh
 
 Gaps may emerge when a target surface has multiple neighbors that are an uneven distance away, as shown in (@fig:svsub3). To address this, we conduct a final check for holes in the plan by examining the intersection of every pair in each adjacency graph. Where holes are identified, we assess the impact of moving any of the surrounding surfaces to cover the gap. We choose the movement that minimizes the change in area and shape factor of the owning polygon.
 
-=== Connectivity graphs and handoff
+==== Connectivity graphs and handoff
 
 After the process of correcting the geometries is completed, the data is exported as a JSON file. The adjacency graphs are exported alongside the geometry as static YAML files. These can be edited by the user and down-selected into connectivity graphs, which encode the edges along which doors and windows are located.
 
