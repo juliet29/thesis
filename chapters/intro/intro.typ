@@ -3,15 +3,21 @@
 #chapter-meta(short: "Introduction")
 = Introduction
 
-The very human act of creating and living in shelter has become a significant
-source of carbon emissions. The IPCC found in 20XX that buildings account for
-~30% of global carbon emissions. Many of these emissions arise from producing
+Maintaining and extending our built environment has become a major contributor to carbon emissions. IPCC found in 20XX that carbon emissions associated with maintaining the built environment account for roughly 30% of global carbon emissions. A key driver of future emissions will be a need for  cooling. The International Energy Agency predicts that gloabbly, cooling degree days will increase by 30% by 2050 <birolFutureCoolingOpportunities2018>. Much of this growth will be concentrated in equitorial regions, home to rapidly urbanizing populations. The combination of increased temperatures and more siginifanct urban infrastructure will accentuate local urban heat island effects and create gurther demand for cooling.
+
+
+Many of these emissions arise from producing
 the energy needed to create comfortable conditions, that is, to operate the
 built environment. Unlike embodied carbon, which stops being emitted once a
 structure is complete, operational carbon is emitted across the building's life
 and tends to grow as equipment becomes less efficient with age
 (Architecture 2030). Keeping spaces cool is expected to be a significant driver
-of further increases. This growth will be driven by a warming climate (longer,
+of further increases.
+
+As the climate warms, there is a need to
+
+
+This growth will be driven by a warming climate (longer,
 hotter heatwaves, as documented by Perkins-Kirkpatrick et al.) and by increasing
 urbanization (more people and more built-up land, accentuating urban heat island
 effects, as documented by TODO).

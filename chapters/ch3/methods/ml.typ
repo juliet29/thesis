@@ -8,11 +8,12 @@ Graph-machine learning allows us to represent the entire connectivity graph at a
 // TODO
 
 ==== Linear regression approach
-We consider the following computed metrics in the linear regression model: (More robust: suite of traditional ML tools..)
-- Plan area
+We consider the following computed metrics in the linear regression model: - Plan area
 - Maximum incidence factor
 - Effective surface area
 - Flow path and derivatives (longest, shortest, mean)
+// (More robust: suite of traditional ML tools..)
+
 
 ==== Graph-machine learning approach
 We consider the following feature sets:
@@ -24,5 +25,6 @@ We consider the following feature sets:
 We keep the architecture for the graph-machine-learning algorithms simple, using only a classical convolutional neural network with two layers. This has been shown in the literature to yield high-quality results, with additional architectures adding only percentage differences. // TODO check this
 The goal is to create a model that can be easily explained rather than one that trades explainability for incrementally higher performance.
 // llimited hyper param tuning?
-//
-We are able to identify which node features are most important using METHOD, and which subgraphs are most important using METHOD.
+
+=== Graph explainability
+We are able to identify which node features and subgraphs are most important by leveraging pyTorch Geometric's explainability modules.

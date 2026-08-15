@@ -7,7 +7,7 @@ Therefore, we need a metric that can summarize a plan's ability to coordinate ve
 ==== Quantity of interest
 
 One key to achieving such a metric is acknowledging that the flow rates observed within a plan are a function of the layout and the changing boundary conditions. Each boundary condition creates flow outcomes that are slightly different but related in a physical manner. The key drivers of the changing boundary conditions, as far as the flow rate is concerned, are the external temperature, wind speed, and wind direction. All three of these variables are driven by atmospheric boundary layer effects and diurnal relationships, as observed in Chapter 2 (TODO: elaborate). Given that the openings are at the same height within a given plan, we expect temperature effects to be less significant. We also expect increases in wind speed to magnify existing patterns, whereas changes in wind direction would materially alter patterns by changing the spatial distribution of wind pressure across relevant facades. We therefore use the following dimensionless flow rate to describe the zonal flow rates, which we would like to be a function of the wind speed only.
-$ Q*_"zone"(theta) = x/y $.
+// $ Q*_"zone"(theta) = x/y $.
 
 We expect similar wind directions to produce similar wind patterns, and thus we bin the wind directions according to conventional wind quadrants (north, northeast, etc.). In the results section we provide checks for the assumptions that $Q*(theta)$ is a function of $theta$ and not of wind speed and direction, and that our binning is appropriate. We then take the median $Q*_"zone"$ across binned wind directions. This reduces the number of boundary conditions we consider from the number of unique timesteps in the simulation to just 12.
 
@@ -17,7 +17,7 @@ To create a quantity of interest that can apply to the entire plan, we consider 
 
 The quantity of interest we use to distinguish the flow rates in plans is an array of the top five wind-direction-binned median flow rates observed in a plan. For each wind direction, each plan is an observation with five features. To visualize this five-dimensional dataset, we apply the t-SNE algorithm, a method for studying possible clusters in high-dimensional datasets (TODO: cite scikit-learn, and actual algo paper). It projects the data into a one- or two-dimensional vector space that magnifies the difference between potential clusters. The results of the clustering are given in the results section.
 
-The actual classification of each plan is accomplished using a spectral clustering algorithm, which computes the eigenspace of the input matrix and // TODO.
+The actual classification of each plan is accomplished using a spectral clustering algorithm, which computes the eigenspace of the input matrix. // TODO.
 The spectral clustering algorithm is chosen over a classic k-means clustering algorithm because it does better on data with non-convex shapes. // TODO: elaborate..
 The quality of the clustering for previously unlabeled data can be assessed using a silhouette score, which assesses the quality of the clusters themselves based on how similar the data within a cluster is to its cluster partners and how distinct each cluster is. We use this score to determine the optimal number of clusters and use the classification labels to distinguish the layouts. // TODO: there are other methods besides the silouette score..
 

@@ -1,6 +1,7 @@
-== Case Study <sec:case_study>
+== Introduction <sec:case_study>
 
-This case study is designed to demonstrate how AURA can be used to study the thermal performance of naturally ventilated space layouts. We investigate the following questions: First, what impact do layouts have on the ability of buildings to facilitate natural cooling? Second, how does the impact of layouts compare to parameters that are more frequently studied in building energy optimization studies?
+This case study is designed to demonstrate how
+AURA can be used to study the thermal performance of naturally ventilated space layouts. We investigate the following questions: First, what impact do layouts have on the ability of buildings to facilitate natural cooling? Second, how does the impact of layouts compare to parameters that are more frequently studied in building energy optimization studies?
 
 === Floor plans
 

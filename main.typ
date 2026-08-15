@@ -1,4 +1,4 @@
-#import "templates/template.typ": thesis, chapter-meta
+#import "templates/template.typ": chapter-meta, thesis
 
 #show: thesis.with(
   // Avoid using scientific symbols or Greek letters; spell out the words.
@@ -111,7 +111,7 @@
 //
 
 // BODY -------------------------------->
-#include "/chapters/intro/intro.typ"
+#include "/chapters/intro/intro2.typ"
 #include "/chapters/ch1/main.typ"
 #include "/chapters/ch2/main.typ"
 #include "/chapters/ch3/main.typ"
@@ -124,5 +124,6 @@
 
 #chapter-meta(subtitle: none, short: "Appendix")
 #include "/chapters/title/appendix.typ"
+
 
 // #bibliography("dissert.bib", style: "elsevier-vancouver", title: "References")
