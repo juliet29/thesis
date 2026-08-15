@@ -2,43 +2,160 @@
 #set heading(numbering: none)
 #chapter-meta(short: "Introduction")
 = Introduction
-// may be missing: why now? before could get away with not knowing about the flow, but hot climate means incremental imporvements matter..
 
-The very human act of creating and living in sherlter has become a signifianct source of carbon emissions. The ICRG found in 20XX that buildings account for ~30% of global carbon emissions. Many of the emissions are emistted to create the energy needed to create comfortable conditions, ie, to operate built environments. Compared to embodied carbon, which stops being emitted when a built structue is complete, operational carbon is emitted over the buildings life and tends to grow as equipment become more inefficient with age (Architecure 2030). Keping spaces cool is expected to be a signigicant driver of further increase in emissions associated with the built environemt. This growth will be driven by the warming environement (longer, hotter heatwaves as doumcented by Kirkpatrick et al), increasing urbanization (more people and more built up land accencutating urban heat island effects as documented by TODO).
-// cabezaBuildings2023 - “If only CO2 emissions would be considered, the share of CO2 emissions from buildings out of global CO2 emissions increases to 31%.”
-// birolFutureCoolingOpportunities2018 - Cooling degree days world wide expexted to increase by 25%, with changes most significant in tropical regions (page 37)
-// perkins-kirkpatrickIncreasingTrendsRegional2020 - increasing tends in heat waves
+The very human act of creating and living in shelter has become a significant
+source of carbon emissions. The IPCC found in 20XX that buildings account for
+~30% of global carbon emissions. Many of these emissions arise from producing
+the energy needed to create comfortable conditions, that is, to operate the
+built environment. Unlike embodied carbon, which stops being emitted once a
+structure is complete, operational carbon is emitted across the building's life
+and tends to grow as equipment becomes less efficient with age
+(Architecture 2030). Keeping spaces cool is expected to be a significant driver
+of further increases. This growth will be driven by a warming climate (longer,
+hotter heatwaves, as documented by Perkins-Kirkpatrick et al.) and by increasing
+urbanization (more people and more built-up land, accentuating urban heat island
+effects, as documented by TODO).
+// cabezaBuildings2023 - "If only CO2 emissions would be considered, the share of CO2 emissions from buildings out of global CO2 emissions increases to 31%."
+// perkins-kirkpatrickIncreasingTrendsRegional2020 - increasing trends in heat waves
 // TODO: urban heat island source
 
-Despite the growing impact of operational carbon, it has recieved realtively littel attention in design circles. On the other hand, techniques for decreating embodied carbon have recieved signifiant attention, with importatn but straight forwatd prescription: use less materia, use material that is transported over shoerter distances, and use material that requires low amounts of energy to process. Architectual bodies and organizations exist that provide data and assist in quantifying this. Robust documentation for supply chain pipelines and environmental product declarations are increatisngly being discuseed. Fast methods have been developed to understand how decreating materials and using less carbon-intensive ones affct strucural design.
+// NARROWING #1: carbon -> cooling. birol stat is the justification for singling out cooling.
+Among operational end-uses, cooling is the one whose burden is growing fastest
+and concentrating where it is least affordable: cooling degree days are expected
+to rise ~25% worldwide, with the largest changes in tropical regions
+(Birol 2018). This makes cooling (not operational carbon in the abstract) the
+end-use where design-stage decisions matter most, and matter now: in a mild
+climate a building could get away with ignoring flow, but as cooling loads
+climb, incremental improvements in a design's inherent ability to stay cool
+compound.
+// birolFutureCoolingOpportunities2018 - Cooling degree days worldwide expected to increase by 25%, most significant in tropical regions (page 37)
+
+// REFRAMED GAP (was: "operational carbon has received little attention"). Note line 16 flags that this is backwards. The real gap is HOW design tools treat it, not WHETHER.
+Operational carbon is not itself neglected: energy codes, energy-use-intensity
+(EUI) targets, and efficiency standards have organized around it for decades. What is neglected is
+treating cooling as a property of _form and flow_ rather than of _equipment_.
+This contrast is clearest against embodied carbon, where the design-stage
+prescriptions are direct and well-supported: use less material, source it over
+shorter distances, and favor materials that require less energy to process.
+Architectural bodies publish the data to quantify this, environmental product
+declarations and supply-chain documentation are increasingly standardized, and
+fast methods exist to relate material choices to structural design. Cooling has
+no comparable design-stage vocabulary.
 // calkinsDetailsMaterialsResilient2025 -> reducing embodied carbon
 // graphic statics and shape grammars -> muellerComputationalExplorationStructural2014 (Figure 4.24)
+// carbon leadership forum -> ResourceLibrary2023, resource lib has lots of embodied carbon
 
-// these are two different things.., also there is energys star + leed... what do they actually recoomend for operational carbon?
-For operational carbon, and cooling in particulr, many prescriptions focus on increasing access to efficiently air conditioned spaces, accentuating the demand for coolling (examples TODO). (Reccomend to abandon outside, and come inside to cooler spaces,) To adress the increase in energy use that more air conditioning will cause, IEA and other sources reccomend more efficient air conditioners. While these are a valuable part of the solution, especially in exteme scenarios, the reality is that reliance on air conditioning accelerates energy demand, which in turn drive carbon emissions and global warming. Use of air conditioning often requires / enables design changes that disallow natural cooling, for example, keeping windows closed to increase air conditioning efficiency). While temporary (temp not righ word..) at first, over time, the availability of cooling has created regulatory environment where it is expected AC will be dominant mode of cooling and ventilation. Architectual practice and the building sciences surrounding it have shifted accordingly, even in places which do not experience extreme temperatures.  A more robust approach to cooling involves leveraging natrual ventilation and cooling potential, present in designed-for pressure differentials (confudsing) to create cooler buildings. The question then, is how to integrate such differntials into design.
-//operational / life cycle carbon -> https://carbonleadershipforum.org/whole-life-carbon-key-to-zero/; HAS been a focus, heating + cooling, embodied carbon is new.. can say op focuses on material? / but now embodied is all the rage..
-// energy use intensity => Nahan 2019, goals of various codes.. , zero targets offset with solar..
+// The AC lock-in argument, sequenced.
+Where cooling _is_ addressed at the design stage, the prescriptions largely
+reduce to equipment: expand access to air-conditioned space (drawing people in
+from outside and accentuating cooling demand), then meet the resulting energy
+use with more efficient air conditioners, as the IEA and others recommend.
+Efficient equipment is a valuable part of the solution, especially in extreme
+conditions. But reliance on air conditioning sets up a ratchet. First, the
+availability of cooling permits (and then rewards) design changes that
+foreclose natural cooling (keeping windows closed raises air-conditioning
+efficiency). Over time those choices harden into a regulatory and professional
+environment that assumes air conditioning is the dominant mode of cooling and
+ventilation, and architectural practice and building science shift accordingly,
+even in places that never experience extreme temperatures. A more robust
+approach leverages a design's inherent capacity to cool itself: the natural
+ventilation potential latent in wind- and buoyancy-driven pressure differences.
+The question this thesis takes up is how to bring those differences into design
+decisions.
+// examples of "expand access to cooling" prescriptions: TODO
 // focus on increasing access to cooling centers => avivHeatStressUrban2026
-// carbon leadership forum -> ResourceLibrary2023, resource lib has lots of embodied carbon..
+// energy use intensity => Nahan 2019; zero targets offset with solar
+// operational / life cycle carbon -> https://carbonleadershipforum.org/whole-life-carbon-key-to-zero/
 
-This is challenging as the ability of a design to cool, and thus offset ooperational carbon emissions, is based on time-vaying environmental conditions (changing temperatures, solar radiation, wind speeds, wind directions) which interact with local designs to produce velocity and pressure fields which result in wind and carry heat, affecting our perception of thermal comfort. What these field will look like and their resulting ability to improve thermal comdofrt can be computed in tandem with goemtries through the application of computational fluid  dynamics (CFD). CFD begins with the governing equatioins of momentum, energy, and pressure procided by the Navier Stokes equations. Temperature and pollutatnts can be incorporated as scalar variables. By placeing  urban regions / building sites into discrized domains where each thousands / millions of cells computes a version of the needed flow physics to create a picture of the resulting flow (using bounary conds), CFD can offer a high-fidelity picture of what will happen when a design is placed under certain boundary coj=nditions.
+This is hard because a design's ability to cool (and thus to offset operational
+carbon) depends on time-varying environmental conditions (temperature, solar
+radiation, wind speed and direction) that interact with local geometry to
+produce the velocity and pressure fields that move air and carry heat, and so
+shape thermal comfort. [TODO: name the comfort metric you use as the outcome
+variable; otherwise "thermal comfort" reads as unoperationalized.] These fields,
+and their effect on comfort, can be computed alongside geometry using
+computational fluid dynamics (CFD). CFD solves the governing equations of
+momentum, energy, and pressure given by the Navier–Stokes equations, with
+temperature and pollutants carried as scalar variables. By discretizing a
+building site or urban region into thousands to millions of cells, each solving a
+version of the flow physics under prescribed boundary conditions, CFD offers a
+high-fidelity picture of what a given design will do.
 // etheridgeNaturalVentilationBuildings2012
 
-However, carrying out these calculations can be computationally expensive, requiring hours to days to run and high performance computing tools. In a highly iterative process of dtereming what desgns hould look like, this is incompatible. When CFD is used, it is often used to assess whether an advanced desgin meets regulatorey expectations, and often for specialized buildings, and also for struvtural outcomes. At the point where design has been created and is being tested, flow information and outcomes is used to make increamental changes, not really drive the design intent.
-// for tomorrow -> nahanArchitectsGuideBuilding2019 -> later, better / more urban specific
+However, these calculations are computationally expensive (hours to days, often
+on high-performance hardware), which is incompatible with the highly iterative
+early-design process. In practice CFD is typically used late, to check whether an
+already-developed design meets regulatory expectations (and often only for
+specialized buildings). At that point the flow results drive incremental
+adjustments, not design intent.
+// nahanArchitectsGuideBuilding2019
+// NOTE: dropped "also for structural outcomes"; wind-loading is a different use and muddied the thermal-comfort scope. Restore if you want it.
 
-Reduced order models (ROM), which incorporate the key physical realtionsips that are needed to drive decisioon makeing, are key to assessing the ability of a design to promote cooling during the early stages of design (Todo: ralph, uncertainty analysis book).
+// TERMINOLOGY: surrogate model = umbrella; reduced-order = the modal-projection subtype, used only where that precision is needed (see the "reduced-order models proper" and "modal analysis" mentions below). Reconciled across the abstract and ch1.
+Reduced-cost _surrogate models_, which retain the physical relationships that
+actually drive early decisions while approximating the rest, are the key to
+assessing a design's cooling potential during early design (TODO: Smith,
+uncertainty quantification). These fall into three broad kinds: models built on
+simplified physical assumptions (hierarchical), input–output models fit to data
+(black-box), and reduced-order models proper, which project the full state onto a
+low-parameter subspace [77, 87]. This thesis uses two of them, one at each scale
+at which cooling is designed.
 // smithUncertaintyQuantificationTheory2013
-// surrogate models is the overarching => so need to rename!
-// three kinds of ROMs => black box models, input-output. reduced-order models => projecting states to low-param subspace. hierarchical models => simplified physical assumptions.. [77,87]
+// ⚠️ STRUCTURAL ASSUMPTION TO CONFIRM: physics-based -> building scale, data-driven -> urban scale. If your actual split differs, the next two paragraphs need reordering.
 
-One type of ROM is a physics-based approximation that seeks to adress a well-defined flow state by leverages empiracal models for relatioinships that are complex but less key to driving decsign decsions, while computing the thinfs that are key. An example of this are builidng energy models, which perform replace CFD with discretized, time-stepped solutions to heat trasger through walls to appropriately capture complex materials, empirical equations for heat transfer coefficients,  and asumptions of well-mixed fluids for interior zones. These can be levereaged to understand indoor natural cooling potnetial, the relationship between changing outdoor flow conditions and indoor design, therough the integration of pressure network calculations that use empiracl equaions for outdoor pressue coefficinets and compute the pressure dynamics as s function of time. So still leverage physical equations, but constants are learned from simplified experiments. Generalizable to all situations that have similar physics, what is out of scope can be known a priori based on the design of the system, experiments done.
+At the building scale, a physics-based surrogate targets a well-defined flow
+state, using empirical models for the relationships that are complex but
+secondary to the decision while computing what matters directly. Building energy
+models are the canonical example: they replace CFD with discretized,
+time-stepped solutions of heat transfer through walls, empirical heat-transfer
+coefficients, and a well-mixed assumption for interior zones. Coupled with a
+pressure-network calculation (empirical outdoor pressure coefficients driving
+time-dependent infiltration and inter-zone flow), they capture indoor natural
+cooling potential and how it responds to changing outdoor conditions. The
+physics stays explicit; only the constants are learned from simplified
+experiments. Such a model generalizes to any situation sharing that physics, and
+what lies outside its scope is known a priori from how the model was built.
 // energyplus docs
 
-Another kind of ROM is data-based, and still resolves the entire flow. It fits a regression function bewtween slightly differnt observations of a field in order to  create a model that can interpolate between the design pareameters to create new fields. An canonical example of this type of models are convolitional nueral networks (CNN), which learn differnt parts of an images, and can generalize to a new inputs. In fluid dynamics, CNNs have been applied to learn complex flows.. However, they can be time consuming to train as they treat each cell with same amount of detail when only a few patterns dominate the flow. An alternative is a data-based approach relies on extracting the most imporatnt features in a flow via modal analysis. This has been done by ID-DMD, which leverages matrix decompositon techniques to learn how flow varies over a time when the domain is changed in a linear fashion. Such models are valiable since they can be produced 'on the fly', given sufficient data to train on, and are more concerned with the representativeness of the data while being agnsotic to the complexity of the phsyics.
+At the urban scale, where a well-mixed assumption fails and the outdoor field
+itself is the object of interest, a data-driven surrogate resolves the flow by
+fitting a function between observations of the field so it can interpolate across
+design parameters. Convolutional neural networks are the canonical case: they
+learn spatial patterns, generalize to new inputs, and have been applied to
+complex flows. But they are costly to train, because they spend equal effort on
+every cell when only a few patterns dominate the flow. That observation motivates
+a reduced-order alternative: modal analysis, which extracts the dominant features
+directly. ID-DMD does this via matrix decomposition, learning how the flow varies
+over time as the domain changes linearly. These models can be built "on the fly"
+given enough training data; their reach is governed by the representativeness of
+that data rather than by the complexity of the underlying physics. Where the
+physics-based model knows its scope a priori, the data-driven model's scope is
+whatever its data covered; the two generalize in opposite ways.
+// NOTE: removed "still resolves the entire flow"; it contradicted the modal-reduction point. This paragraph now carries the explicit physics-vs-data generalization contrast.
 
-In addition to having reasonable models of the physics, for the puposes of architectual design, it is importtnt to represent the design with suffience detail to distinguish alternatives. Often, studies introducing new approaches to physical modeling focus on simple, canoncial geometries, such as a shoebox in enrghy modeling, or an airfoil in data-based approaches. This is because the focus is on developing accurate models that can be applied. However, the applicability is oftern considered less importatn. For daily applications in practice, it is critival to consider how designers can translate early stage designs, which come in a variety of forms, from skeches to design precedents, into the phyical models they can thys get feedback on. Ie, developing workflows that can meld more seamlessly into existing design practice. (Shi)
-// shiReviewBuildingEnergy2016 + also more read of arch 2030
+// THIRD THREAD: design representation / workflow. Tied to the two above and forward to the questions.
+Good physics is not sufficient. For architectural design the model must also
+represent the design in enough detail to distinguish real alternatives. Studies
+introducing new modeling methods tend to use simple canonical geometries (a
+shoebox in energy modeling, an airfoil in data-driven work), because the aim is
+an accurate model, and applicability is treated as secondary. But in practice it
+is decisive: designers arrive with sketches, precedents, and partial massing, and
+need a path to translate these into the physical models that give them feedback.
+Building workflows that meld into existing design practice is therefore the third
+requirement, alongside adequate physics and adequate scale coverage (Shi).
+// shiReviewBuildingEnergy2016 + more of arch 2030
 
 == Aims
-The aims of this thesis are to consoder how to create workflows for designers to incorporate reduced order physics-based models into theri designs in order to aid in the design of "cool" designs, ie building that can have higher natrual ventilation potential, and urban environemtns that enable greater pedestrian comfort, also by increasing natual ventilation potential. To create such workflows, the focus is on three questions: .... The chapters adresss each in turn. Chapter 1 does x..
+
+This thesis asks how to build workflows that let designers fold reduced-cost
+surrogate models into their process to design for cooling: buildings with higher
+natural ventilation potential, and urban environments with greater pedestrian
+comfort, again through natural ventilation potential. The three requirements
+above map to three questions:
+
++ [Physics/scale: building] TODO
++ [Physics/scale: urban] TODO
++ [Design representation / workflow integration] TODO
+
+The chapters address each in turn. Chapter X ...
+// three questions should mirror the three threads: building-scale physics-based surrogate, urban-scale data-driven surrogate, and design-representation/workflow.
